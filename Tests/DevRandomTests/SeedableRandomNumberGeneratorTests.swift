@@ -22,6 +22,20 @@ struct SeedableRandomNumberGeneratorTests {
 
 
     @Test
+    func initUsesDifferentDefaultSeedsWhenCreatedConcurrently() async {
+        let seeds = await withTaskGroup(of: UInt64.self) { (group) in
+            for _ in iterationRange {
+                group.addTask { SeedableRandomNumberGenerator().seed }
+            }
+
+            return await group.reduce(into: Set<UInt64>()) { $0.insert($1) }
+        }
+
+        #expect(seeds.count == iterationRange.count)
+    }
+
+
+    @Test
     func settingSeedUpdatesInternalState() {
         let seed = UInt64.random(in: 0 ... .max)
         var rng = SeedableRandomNumberGenerator(seed: seed)

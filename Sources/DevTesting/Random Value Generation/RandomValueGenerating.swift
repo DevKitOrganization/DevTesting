@@ -63,10 +63,10 @@ extension RandomValueGenerating {
     /// value appear in Xcode’s output and can be viewed using the Console app or queried via the command-line. The seed
     /// value is also added as an attachment to the current test.
     ///
-    /// - Parameter seed: The seed with which to initialize the random number generator. By default, this is a value
-    ///   based on the the current time.
+    /// - Parameter seed: The seed with which to initialize the random number generator. By default, this is a random
+    ///   value from the system random number generator.
     public static func makeRandomNumberGenerator(
-        seed: UInt64 = Date.timeIntervalSinceReferenceDate.bitPattern
+        seed: UInt64 = UInt64.random(in: 0 ... .max)
     ) -> SeedableRandomNumberGenerator {
         Self.logSeed(seed)
         return SeedableRandomNumberGenerator(seed: seed)

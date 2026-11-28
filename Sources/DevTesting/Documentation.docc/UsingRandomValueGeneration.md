@@ -53,8 +53,8 @@ and add the required property:
 
 The ``RandomValueGenerating/makeRandomNumberGenerator(seed:)`` function creates a seeded random  
 number generator and automatically logs the seed for reproducibility. Each time your test runs, it
-will use a different seed (based on the current time), giving you varied test data while maintaining
-the ability to reproduce any specific run.
+will use a different (randomly generated) seed, giving you varied test data while maintaining the
+ability to reproduce any specific run.
 
 
 ### The required property

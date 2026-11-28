@@ -1,6 +1,20 @@
 # DevTesting Changelog
 
 
+## 1.9.0: November 28, 2026
+
+This release updates the way random seeds are chosen. Instead of deriving the seed from the system
+clock, we now use a random `UInt64` from the system random number generator. This will greatly
+reduce the likelihood that two `SeedableRandomNumberGenerator`s created at nearly the same time
+will have the same seed, and thus produce the same values. This is particularly relevant when
+running tests in parallel, where multiple tests could be started within the system clock’s
+resolution. Seeds are still logged and attached to tests, so any run can still be reproduced.
+
+  - `SeedableRandomNumberGenerator.init(seed:)` and
+    `RandomValueGenerating.makeRandomNumberGenerator(seed:)` now use `UInt64.random(in: 0 ... .max)`
+    as their default seed instead of `Date.timeIntervalSinceReferenceDate.bitPattern`.
+
+
 ## 1.8.0: November 24, 2026
 
 This release requires Swift 6.4 (Xcode 27) to build. There are no other changes.
