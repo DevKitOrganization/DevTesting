@@ -5,7 +5,6 @@
 //  Created by Prachi Gauriar on 3/5/25.
 //
 
-import Foundation
 import os
 
 /// An efficient, thread-safe pseudo-random number generator that can be seeded to produce repeatable results.
@@ -25,8 +24,9 @@ public struct SeedableRandomNumberGenerator: RandomNumberGenerator, Sendable {
     /// The seed is used to initialize a splitmix64 pseudo-random number generator, which is then used to initialize
     /// the new random number generator’s initial state.
     ///
-    /// - Parameter seed: The initial seed of the instance.
-    public init(seed: UInt64 = Date.timeIntervalSinceReferenceDate.bitPattern) {
+    /// - Parameter seed: The initial seed of the instance. By default, this is a random value from the system random
+    ///   number generator.
+    public init(seed: UInt64 = UInt64.random(in: 0 ... .max)) {
         var splitMix64 = SplitMix64RandomNumberGenerator(state: seed)
         self.seed = seed
         self.state = (splitMix64.next(), splitMix64.next())

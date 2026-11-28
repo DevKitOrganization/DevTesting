@@ -255,30 +255,21 @@ struct StubTests {
 
 
     @Test
-    mutating func observability() async {
+    func observability() async {
         let arguments = [1, 2, 3, 4, 5]
         let stub = Stub<Int, Void>()
 
-        Task {
-            for value in arguments {
-                try? await Task.sleep(for: .milliseconds(100))
-                stub(value)
-            }
+        // set up observations stream
+        let observations = Observations { stub.callArguments }
+        var iterator = observations.makeAsyncIterator()
+
+        // expect no initial calls
+        #expect(await iterator.next() == [])
+
+        // exercise by calling the stub with each argument, one at a time, and expect each call to be observed
+        for (i, argument) in arguments.enumerated() {
+            stub(argument)
+            #expect(await iterator.next() == Array(arguments[...i]))
         }
-
-        let observationTask = Task {
-            var i = 0
-            for await argument in Observations({ stub.callArguments.last }).dropFirst() {
-                #expect(argument == arguments[i])
-                i += 1
-
-                if argument == arguments.count {
-                    break
-                }
-            }
-        }
-
-        await observationTask.value
-        #expect(stub.callArguments == arguments)
     }
 }
