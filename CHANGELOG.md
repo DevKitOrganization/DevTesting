@@ -1,6 +1,15 @@
 # DevTesting Changelog
 
 
+## 1.10.0: December 4, 2026
+
+In this release, DevRandom’s `UUID.random(using:)` is marked obsoleted as of macOS, iOS, tvOS,
+visionOS, and watchOS 26.4, when Apple introduced their own version. When your deployment target is
+26.4 or later, calls use Foundation’s implementation instead. It uses the random number generator
+differently, so the same seed produces different UUIDs than before. If your deployment target is
+earlier than 26.4, our version is used instead.
+
+
 ## 1.9.0: November 28, 2026
 
 This release updates the way random seeds are chosen. Instead of deriving the seed from the system
